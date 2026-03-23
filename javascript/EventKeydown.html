@@ -1,0 +1,20 @@
+
+<!DOCTYPE html>
+<html>
+<body>
+
+<input type="text" id="box" placeholder="Type something">
+
+<script>
+
+document.getElementById("box").addEventListener("keydown", function(){
+    console.log("Key pressed");
+});
+
+document.addEventListener("keydown", function(event){
+    console.log(event.key);
+});
+</script>
+
+</body>
+</html>

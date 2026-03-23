@@ -1,0 +1,35 @@
+
+<!DOCTYPE html>
+<html>
+<body>
+
+<div id="parent" style="padding:40px;background:lightgreen;">
+    Parent Div
+    <button id="btn">Click Me</button>
+</div>
+
+<a href="https://google.com" id="link">Google</a>
+
+<script>
+
+// Event Target
+document.getElementById("parent").addEventListener("click", function(e){
+    document.write("Target element:", e.target.tagName);
+});
+
+// stopPropagation
+document.getElementById("btn").addEventListener("click", function(e){
+    alert("Button clicked");
+    e.stopPropagation();
+});
+
+// preventDefault
+document.getElementById("link").addEventListener("click", function(e){
+    e.preventDefault();
+    alert("Link prevented");
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+
+<style>
+
+#container{
+display:flex;
+flex-wrap:wrap;
+width:350px;
+}
+
+.box{
+width:60px;
+height:60px;
+border:1px solid black;
+margin:5px;
+display:flex;
+justify-content:center;
+align-items:center;
+font-weight:bold;
+}
+
+button{
+margin:10px;
+padding:5px 10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h3>Previous / Next Pagination</h3>
+
+<div id="container"></div>
+
+<button onclick="prevPage()"><--</button>
+
+<span id="page"></span>
+
+<button onclick="nextPage()">--></button>
+
+<script>
+
+let totalDivs = 35;
+let perPage = 10;
+let currentPage = 1;
+
+let totalPages = Math.ceil(totalDivs/perPage);
+
+function showDivs(){
+
+let container = document.getElementById("container");
+container.innerHTML="";
+
+let start = (currentPage-1)*perPage +1;
+let end = start + perPage -1;
+
+for(let i=start;i<=end && i<=totalDivs;i++){
+
+let div = document.createElement("div");
+div.className="box";
+div.innerText=i;
+
+container.appendChild(div);
+
+}
+
+document.getElementById("page").innerText =
+" Page : "+currentPage;
+
+}
+
+function nextPage(){
+
+if(currentPage < totalPages){
+currentPage++;
+showDivs();
+}
+
+}
+
+function prevPage(){
+
+if(currentPage > 1){
+currentPage--;
+showDivs();
+}
+
+}
+
+showDivs();
+
+</script>
+
+</body>
+</html>

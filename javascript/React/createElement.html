@@ -1,0 +1,22 @@
+
+<!DOCTYPE html>
+<html>
+    <head>
+        <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+        <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    </head>
+<body>
+
+<div id="root"></div>
+</body>
+<script>
+
+let he=React.createElement('hi',{id:'bg-blue'},"this is react")
+
+let ele=document.getElementById('root');
+
+let root=ReactDOM.createRoot(ele);
+root.render(he);
+
+</script>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<body style="height:2000px">
+
+<script>
+
+function throttle(func, delay){
+  let lastCall = 0;
+
+  return function(){
+    let now = new Date().getTime();
+
+    if(now - lastCall >= delay){
+      lastCall = now;
+      func();
+    }
+  }
+}
+
+function showMessage(){
+  document.write("Scroll event triggered");
+}
+
+let throttledScroll = throttle(showMessage, 1000);
+
+window.addEventListener("scroll", throttledScroll);
+
+</script>
+
+</body>
+</html>
+
+
+
+
+<!--  
+<!DOCTYPE html>
+<html>
+<body style="height:3000px">
+
+<h2 id="output">Scroll the page...</h2>
+
+<script>
+
+let lastTime = 0;
+
+window.addEventListener("scroll", function(){
+
+    let now = Date.now();
+
+    if(now - lastTime > 1000){
+
+        document.getElementById("output").innerText =
+        "Difference: " + (now - lastTime) + " ms";
+
+        lastTime = now;
+    }
+
+});
+
+</script>
+
+</body>
+</html>-->

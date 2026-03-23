@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<style>
+
+#container{
+display:flex;
+flex-wrap:wrap;
+width:400px;
+}
+
+.box{
+width:70px;
+height:70px;
+border:2px solid black;
+margin:5px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-weight:bold;
+background:#f2f2f2;
+}
+
+#pagination{
+margin-top:20px;
+}
+
+button{
+margin:3px;
+padding:6px 12px;
+cursor:pointer;
+}
+
+.active{
+background:black;
+color:white;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h3>Number Pagination with Previous & Next</h3>
+
+<div id="container"></div>
+
+<div id="pagination"></div>
+
+<script>
+
+let totalDivs = 50;
+let perPage = 10;
+let currentPage = 1;
+
+let totalPages = Math.ceil(totalDivs/perPage);
+
+function showDivs(){
+
+let container = document.getElementById("container");
+container.innerHTML="";
+
+let start = (currentPage-1)*perPage +1;
+let end = start + perPage -1;
+
+for(let i=start;i<=end && i<=totalDivs;i++){
+
+let div = document.createElement("div");
+div.className="box";
+div.innerText=i;
+
+container.appendChild(div);
+
+}
+
+updatePagination();
+
+}
+
+function updatePagination(){
+
+let pagination = document.getElementById("pagination");
+pagination.innerHTML="";
+
+let prev = document.createElement("button");
+prev.innerText="<--";
+
+prev.onclick=function(){
+if(currentPage>1){
+currentPage--;
+showDivs();
+}
+};
+
+pagination.appendChild(prev);
+
+for(let i=1;i<=totalPages;i++){
+
+let btn = document.createElement("button");
+btn.innerText=i;
+
+if(i===currentPage){
+btn.classList.add("active");
+}
+
+btn.onclick=function(){
+currentPage=i;
+showDivs();
+};
+
+pagination.appendChild(btn);
+
+}
+
+let next = document.createElement("button");
+next.innerText="-->";
+
+next.onclick=function(){
+if(currentPage<totalPages){
+currentPage++;
+showDivs();
+}
+};
+
+pagination.appendChild(next);
+
+}
+
+showDivs();
+
+</script>
+
+</body>
+</html>

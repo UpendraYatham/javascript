@@ -1,0 +1,38 @@
+
+<!DOCTYPE html>
+<html>
+<body>
+
+<button onclick="save()">Save Name</button>
+<button onclick="show()">Show Name</button>
+
+<script>
+
+function save(){
+   localStorage.setItem("name","Upendra");   // Stores "Upendra" in localStorage with key "name"
+}
+
+function show(){
+   alert(localStorage.getItem("name"));      // Retrieves the value stored with key "name"
+}
+
+/*
+How to remove one specific item from localStorage:
+
+localStorage.removeItem("name");
+
+This deletes only the item whose key is "name".
+*/
+
+/*
+How to clear all items from localStorage:
+
+localStorage.clear();
+
+This removes every key-value pair stored in localStorage for this website.
+*/
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,26 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+    <title>PUT Data</title>
+</head>
+<body>
+    <script>
+        fetch("https://jsonplaceholder.typicode.com/posts/1",
+             {
+                method:"PUT", headers:{"content-type":"application/json"},
+                body:JSON.stringify({id:1,
+                                      title:"updated Title",
+                                      body:"Updated Content",
+                                      userId:1,
+                                      Name:"Upendra"
+                })
+             }
+
+        )
+        .then(response=>response.json())
+        .then(data=>console.log(data));
+    </script>
+</body>
+</html>

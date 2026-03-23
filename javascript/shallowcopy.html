@@ -1,0 +1,21 @@
+
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Shallow copy</title>
+    </head>
+
+<body>
+    <script>
+
+        let person={name:"Upendra",address:{city:"Hyderabad"}};
+
+        let copy={...person};
+
+        copy.address.city="delhi";
+
+        document.write(person.address.city);
+
+    </script>
+</body>    
+</html>

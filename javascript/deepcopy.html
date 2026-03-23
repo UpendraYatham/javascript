@@ -1,0 +1,23 @@
+
+<!DOCTYPE html>
+<html>
+<body>
+
+<script>
+
+let person = {
+  name: "Upendra",
+  address: { city: "Hyderabad" }
+};
+
+let copy = JSON.parse(JSON.stringify(person));  // deep copy
+
+copy.address.city = "Delhi";
+
+document.write(person.address.city+"<br>"); // Hyderabad
+document.write(copy.address.city);   // Delhi
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,43 @@
+
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2 id="title">Hello</h2>
+
+<button onclick="changeStyle()">Change Style</button>
+<button onclick="addPara()">Add Paragraph</button>
+<button onclick="removeElement()">Remove Title</button>
+<button onclick="changeText()">ChangeText</button>
+
+<div id="container"></div>
+
+<script>
+
+function changeStyle(){
+   document.getElementById("title").style.color = "blue";
+}
+
+function addPara() {
+
+    let p = document.createElement("p");
+
+     p.innerText = "New element added!";
+
+    document.getElementById("container").appendChild(p);
+
+}
+
+function removeElement(){
+   document.getElementById("title").remove();
+}
+
+function changeText()
+{
+    document.getElementById("title").innerHTML="Upendra";
+}
+
+</script>
+
+</body>
+</html>
